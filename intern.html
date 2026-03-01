@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProDigy Infotech - Task 01</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* ===== NAVIGATION ===== */
+nav{
+    position: fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    background: transparent;
+    transition: 0.4s ease;
+    z-index:1000;
+}
+
+nav.scrolled{
+    background:#111;
+    padding:15px 50px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#fff;
+    letter-spacing:1px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li{
+    position:relative;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:18px;
+    transition:0.3s;
+}
+
+/* Hover Effect */
+nav ul li a:hover{
+    color:#00c3ff;
+}
+
+/* Underline animation */
+nav ul li::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#00c3ff;
+    transition:0.4s;
+}
+
+nav ul li:hover::after{
+    width:100%;
+}
+
+/* ===== HERO SECTION ===== */
+section{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero{
+    background: linear-gradient(to right, #00c3ff, #0044ff);
+    color:white;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+}
+
+/* ===== OTHER SECTIONS ===== */
+.content{
+    background:#f4f4f4;
+    color:#333;
+}
+
+.content h2{
+    font-size:40px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    nav{
+        padding:15px 20px;
+    }
+
+    nav ul{
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+    <div class="logo">ProDigy Infotech</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ===== SECTIONS ===== -->
+<section class="hero" id="home">
+    <div>
+        <h1> Task 01</h1>
+        <p>Responsive Landing Page with Interactive Navigation Menu</p>
+    </div>
+</section>
+
+<section class="content" id="about">
+    <h2>About Section</h2>
+</section>
+
+<section class="hero" id="services">
+    <h2>Services Section</h2>
+</section>
+
+<section class="content" id="contact">
+    <h2>Contact Section</h2>
+</section>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+window.addEventListener("scroll", function(){
+    let navbar = document.getElementById("navbar");
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+});
+</script>
+
+</body>
+</html>
